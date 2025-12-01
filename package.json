@@ -1,0 +1,24 @@
+{
+	"name": "meowtrix",
+	"private": true,
+	"version": "0.0.0",
+	"type": "module",
+	"scripts": {
+		"dev": "concurrently \"pnpm run dev-web\" \"pnpm run dev-wasm\" ",
+		"dev-wasm": "nodemon --watch \"./my-rust-module/src/\" --ext rs --exec \"wasm-pack build --target bundler --dev my-rust-module\"",
+		"dev-web": "vite",
+		"build": "pnpm run build-wasm && pnpm run build-web",
+		"build-wasm": "wasm-pack build --target bundler my-rust-module",
+		"build-web": "tsc && vite build",
+		"preview": "vite preview"
+	},
+	"devDependencies": {
+		"concurrently": "^9.1.2",
+		"nodemon": "^3.1.10",
+		"typescript": "^5.8.3",
+		"vite": "^6.3.5",
+		"vite-plugin-top-level-await": "^1.5.0",
+		"vite-plugin-wasm": "^3.4.1",
+		"wasm-pack": "^0.13.1"
+	}
+}
